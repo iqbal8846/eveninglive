@@ -1,0 +1,105 @@
+{
+  "project_info": {
+    "project_number": "61029983672",
+    "project_id": "evening-c13c7",
+    "storage_bucket": "evening-c13c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:61029983672:android:4f5b68fdc117912978db4d",
+        "android_client_info": {
+          "package_name": "com.app.cutelive"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "61029983672-tmai7i9mkrj3jifmg4i8mert67b0u3u6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEbgHcAjuvw9L40-g7HmrOgpjd6Sxul2o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "61029983672-tmai7i9mkrj3jifmg4i8mert67b0u3u6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:61029983672:android:75d552c4d16cc71578db4d",
+        "android_client_info": {
+          "package_name": "com.app.eveninglive"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "61029983672-3jajnd573i7hdhn42cu628s2vtptau34.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.eveninglive",
+            "certificate_hash": "c4cc92c24d090e994a322bfb1b67ebbb0c61ecf7"
+          }
+        },
+        {
+          "client_id": "61029983672-tmai7i9mkrj3jifmg4i8mert67b0u3u6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEbgHcAjuvw9L40-g7HmrOgpjd6Sxul2o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "61029983672-tmai7i9mkrj3jifmg4i8mert67b0u3u6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:61029983672:android:c6dc746a21703fd078db4d",
+        "android_client_info": {
+          "package_name": "live.com"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "61029983672-tmai7i9mkrj3jifmg4i8mert67b0u3u6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEbgHcAjuvw9L40-g7HmrOgpjd6Sxul2o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "61029983672-tmai7i9mkrj3jifmg4i8mert67b0u3u6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

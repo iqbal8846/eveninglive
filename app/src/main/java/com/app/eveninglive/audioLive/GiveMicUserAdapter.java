@@ -1,0 +1,112 @@
+package com.app.eveninglive.audioLive;
+
+import android.content.Context;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.app.eveninglive.R;
+import com.app.eveninglive.databinding.ItemViewUsersBinding;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public class GiveMicUserAdapter extends RecyclerView.Adapter<GiveMicUserAdapter.ChatUserViewHolder> {
+
+    private JSONArray users = new JSONArray();
+    Context context;
+
+    @Override
+    public ChatUserViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        context = parent.getContext();
+        return new ChatUserViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_view_users, parent, false));
+    }
+
+    OnLiveUserAdapterClickLisnter onLiveUserAdapterClickLisnter;
+
+    public OnLiveUserAdapterClickLisnter getOnLiveUserAdapterClickLisnter() {
+        return onLiveUserAdapterClickLisnter;
+    }
+
+    public void setOnLiveUserAdapterClickLisnter(OnLiveUserAdapterClickLisnter onLiveUserAdapterClickLisnter) {
+        this.onLiveUserAdapterClickLisnter = onLiveUserAdapterClickLisnter;
+    }
+
+    @Override
+    public void onBindViewHolder(ChatUserViewHolder holder, int position) {
+        holder.setData(position);
+
+    }
+
+    @Override
+    public int getItemCount() {
+        return users.length();
+    }
+
+    public void addData(JSONArray jsonArray) {
+
+        users = jsonArray;
+        notifyDataSetChanged();
+     /*   for (int i = 0; i < jsonArray.length(); i++) {
+            try {
+            JSONObject object=jsonArray.getJSONObject(i);
+
+              *//*  for (int j = 0; j < this.users.length(); j++) {
+                    JSONObject user=users.getJSONObject(j);
+                    if (user.get("userId").equals(object.get("userId"))){
+                        users.remove(j);
+                    }
+                }*//*
+                this.users.put(jsonArray.get(i));
+                notifyItemInserted(i);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }*/
+    }
+
+    public JSONArray getList() {
+        return users;
+    }
+
+    public interface OnLiveUserAdapterClickLisnter {
+        void onUserClick(JSONObject userDummy);
+    }
+
+    public class ChatUserViewHolder extends RecyclerView.ViewHolder {
+        ItemViewUsersBinding binding;
+
+        public ChatUserViewHolder(View itemView) {
+            super(itemView);
+            binding = ItemViewUsersBinding.bind(itemView);
+        }
+
+        public void setData(int position) {
+            try {
+                JSONObject userDummy = users.getJSONObject(position);
+                Log.d("TAG", "setData: >>>>>>>>>>>>>>>>>>>>>>>>>> " + userDummy.getString("name"));
+
+                if (userDummy.getBoolean("isAdd")) {
+                    binding.userImg.setUserImage(userDummy.getString("image"), userDummy.getString("avatarImage"), 10);
+                }
+
+
+                binding.userName.setText(userDummy.getString("name").toString());
+//                binding.tvuserId.setText(userDummy.getString("_id"));
+                binding.gender.setText(userDummy.getString("gender").toString());
+                binding.location.setText(userDummy.getString("country").toString());
+
+                binding.getRoot().setOnClickListener(v -> {
+                    Log.e("TAG", "setData: " + userDummy);
+                    onLiveUserAdapterClickLisnter.onUserClick(userDummy);
+                });
+
+            } catch (Exception o) {
+                Log.e("TAG", "setData:viewadapter " + o.getMessage());
+            }
+        }
+    }
+}

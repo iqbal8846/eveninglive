@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        tools:context=".postDummies.FeedFragmentMain">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/view_pager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="visible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:weightSum="1">
+
+                <LinearLayout
+                    android:id="@+id/layFeed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:id="@+id/ivFeed"
+                        android:layout_width="@dimen/_60sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        app:tint="@color/black"
+                        android:src="@drawable/feeds_select" />
+
+                    <ImageView
+                        android:id="@+id/ivFeedLine"
+                        android:layout_width="@dimen/_60sdp"
+                        android:layout_height="@dimen/_10sdp"
+                        android:layout_marginTop="3dp"
+                        app:tint="@color/green"
+                        android:src="@drawable/tab_line" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layVideo"
+                    android:visibility="gone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:id="@+id/ivVideo"
+                        android:layout_width="@dimen/_60sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        app:tint="@color/black"
+                        android:src="@drawable/video_unselect" />
+
+                    <ImageView
+                        android:id="@+id/ivVideoLine"
+                        android:layout_width="@dimen/_60sdp"
+                        android:layout_height="@dimen/_10sdp"
+                        android:layout_marginTop="3dp"
+                        app:tint="@color/green"
+                        android:src="@drawable/tab_line"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Top-right action: context-aware + button (Post/Reels) -->
+             <ImageView
+                android:id="@+id/ivProfile"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:background="@drawable/bg_gradient_round"
+                android:padding="6dp"
+                android:src="@drawable/ic_baseline_add_24"
+                app:tint="@color/white" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</layout>

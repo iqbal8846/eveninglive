@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet"
+    android:backgroundTint="#FF6B2FA0">
+
+    <!-- Handle bar -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_gradient_round"
+        android:backgroundTint="#80FFFFFF" />
+
+    <!-- Tab Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp"
+        android:paddingHorizontal="16dp"
+        android:gravity="center_vertical">
+
+        <!-- Song List Tab -->
+        <ImageView
+            android:id="@+id/tabSongList"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="10dp"
+            android:background="@drawable/bg_gradient_round"
+            android:backgroundTint="#CC7B3FC0"
+            android:src="@drawable/ic_baseline_music_note_24"
+            app:tint="@color/pink" />
+
+        <!-- Equalizer Tab -->
+        <ImageView
+            android:id="@+id/tabEqualizer"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="10dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_gradient_round"
+            android:backgroundTint="#CC7B3FC0"
+            android:src="@drawable/ic_baseline_volume_up_24"
+            app:tint="@color/white" />
+
+        <!-- Add Song Button -->
+        <ImageView
+            android:id="@+id/btnAddSong"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="10dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_gradient_round"
+            android:backgroundTint="#CC7B3FC0"
+            android:src="@drawable/ic_baseline_add_24"
+            app:tint="@color/white" />
+
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+        <!-- Plus / Add from device -->
+        <ImageView
+            android:id="@+id/btnAddFromDevice"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="10dp"
+            android:background="@drawable/bg_gradient_round"
+            android:backgroundTint="#CC9B59D0"
+            android:src="@drawable/ic_baseline_add_24"
+            app:tint="@color/white" />
+
+    </LinearLayout>
+
+    <!-- Volume Control Bar (Toggle with tabEqualizer) -->
+    <LinearLayout
+        android:id="@+id/lytVolumeControl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp"
+        android:paddingHorizontal="16dp"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_baseline_volume_mute_24"
+            app:tint="@color/white" />
+
+        <SeekBar
+            android:id="@+id/seekBarVolume"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="10dp"
+            android:progress="50"
+            android:max="100"
+            android:progressTint="@color/pink"
+            android:thumbTint="@color/pink" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_baseline_volume_up_24"
+            app:tint="@color/white" />
+
+    </LinearLayout>
+
+    <!-- Now Playing bar (visible when song playing) -->
+    <LinearLayout
+        android:id="@+id/lytNowPlaying"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginHorizontal="16dp"
+        android:background="@drawable/bg_gradient_round"
+        android:backgroundTint="#338000FF"
+        android:padding="10dp"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/btnPlayPause"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:padding="6dp"
+            android:background="@drawable/bg_gradient_round"
+            android:backgroundTint="#FFFF2D8B"
+            android:src="@drawable/ic_baseline_pause_24"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tvNowPlayingName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="Song Name"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:fontFamily="@font/abold"
+            android:singleLine="true"
+            android:ellipsize="marquee"
+            android:marqueeRepeatLimit="marquee_forever" />
+
+        <ImageView
+            android:id="@+id/btnStop"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:padding="6dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_baseline_stop_24"
+            app:tint="@color/white" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="350dp"
+        android:layout_marginTop="8dp">
+
+        <!-- Song List RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSongs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="20dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+        <!-- Empty State -->
+        <LinearLayout
+            android:id="@+id/lytEmptyState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/ic_baseline_music_note_24"
+                android:alpha="0.3"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No Music Added"
+                android:textColor="#80FFFFFF"
+                android:layout_marginTop="12dp"
+                android:textSize="14sp"
+                android:fontFamily="@font/amidum" />
+
+            <TextView
+                android:id="@+id/btnEmptyAddMusic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Music"
+                android:textColor="@color/white"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_gradient_round"
+                android:backgroundTint="@color/pink"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="8dp"
+                android:textSize="14sp"
+                android:fontFamily="@font/abold" />
+            
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#111118"
+        tools:context=".activity.StoreActivity">
+
+
+        <RelativeLayout
+            android:id="@+id/topLyt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="40dp"
+            android:paddingBottom="10dp">
+
+            <ImageView
+                android:id="@+id/backBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="12dp"
+                android:src="@drawable/ic_back"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:fontFamily="@font/abold"
+                android:text="Shop"
+                android:textColor="@color/white"
+                android:textSize="18sp" />
+
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabLayout"
+                android:visibility="gone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_below="@id/textView2"
+                android:background="@color/transparent"
+                app:tabIndicatorColor="@color/tabSelected"
+                app:tabIndicatorHeight="3dp"
+                app:tabMode="auto" />
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/sideLyt"
+            android:layout_width="70dp"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/topLyt"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <ImageView
+                android:id="@+id/ivCar"
+                android:layout_width="60dp"
+                android:layout_height="80dp"
+                android:src="@drawable/car_select"
+                android:scaleType="fitCenter" />
+
+            <ImageView
+                android:id="@+id/ivAvatar"
+                android:layout_width="60dp"
+                android:layout_height="80dp"
+                android:layout_marginTop="10dp"
+                android:src="@drawable/profile_avatar_unselect"
+                android:scaleType="fitCenter" />
+
+        </LinearLayout>
+
+        <androidx.viewpager.widget.ViewPager
+            android:id="@+id/viewPager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_toEndOf="@id/sideLyt"
+            android:layout_below="@id/topLyt"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="5dp" />
+
+    </RelativeLayout>
+</layout>

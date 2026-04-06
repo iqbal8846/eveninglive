@@ -1,0 +1,39 @@
+=======================================
+SHA KEYS FOR APP: com.app.eveninglive
+=======================================
+
+DEBUG KEYSTORE SHA KEYS:
+-----------------------
+SHA1: C4:CC:92:C2:4D:09:0E:99:4A:32:2B:FB:1B:67:EB:BB:0C:61:EC:F7
+SHA256: 2C:AD:C3:95:E3:CA:8C:86:36:94:1B:A1:E5:EB:35:4E:0B:68:87:67:89:36:9C:A6:39:A1:A4:17:BF:44:7D:00
+
+Debug Keystore Location: %USERPROFILE%\.android\debug.keystore
+Alias: androiddebugkey
+Password: android
+
+=======================================
+INSTRUCTIONS FOR FIREBASE/GOOGLE CONSOLE:
+=======================================
+
+1. For Firebase:
+   - Go to Firebase Console
+   - Select your project or create new one
+   - Add Android app with package name: com.app.eveninglive
+   - Use SHA256: 2C:AD:C3:95:E3:CA:8C:86:36:94:1B:A1:E5:EB:35:4E:0B:68:87:67:89:36:9C:A6:39:A1:A4:17:BF:44:7D:00
+
+2. For Google Console:
+   - Go to Google API Console
+   - Select your project
+   - Go to Credentials
+   - Create OAuth Client ID for Android
+   - Package name: com.app.eveninglive
+   - SHA-1 certificate fingerprint: C4:CC:92:C2:4D:09:0E:99:4A:32:2B:FB:1B:67:EB:BB:0C:61:EC:F7
+
+=======================================
+RELEASE KEYSTORE (TO BE GENERATED):
+=======================================
+For release builds, you'll need to generate a release keystore:
+Command: keytool -genkey -v -keystore release-key.keystore -alias release-key -keyalg RSA -keysize 2048 -validity 10000
+
+After generating release keystore, get SHA keys with:
+keytool -list -v -keystore release-key.keystore -alias release-key

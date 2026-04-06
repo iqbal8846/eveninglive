@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="20dp">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/bg_round_pink"
+            android:backgroundTint="#2B2C3C" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvViewers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/amidum"
+                android:text="Viewers (0)"
+                android:textColor="#CFCFD6"
+                android:textSize="16sp"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="end">
+
+                <TextView
+                    android:id="@+id/tvFansRankings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/abold"
+                    android:text="Fans Rankings"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+
+                <LinearLayout
+                    android:id="@+id/lytTabs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal"
+                    android:padding="4dp"
+                    android:background="@drawable/bg_tab_container">
+
+                    <TextView
+                        android:id="@+id/tabDaily"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:text="Daily"
+                        android:textColor="#BDBDC3"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/amidum" />
+
+                    <TextView
+                        android:id="@+id/tabWeekly"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:text="Weekly"
+                        android:textColor="#BDBDC3"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/amidum" />
+
+                    <TextView
+                        android:id="@+id/tabMonthly"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:gravity="center"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:text="Monthly"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:fontFamily="@font/amidum"
+                        android:background="@drawable/bg_tab_selected" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="350dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/background_charm_rank"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Rank 2 -->
+            <LinearLayout
+                android:id="@+id/lytRank2"
+                android:layout_width="200dp"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="invisible"
+                android:paddingTop="80dp"
+                android:translationX="-14dp"
+                android:elevation="6dp"
+
+                >
+
+                <RelativeLayout
+                    android:layout_width="155dp"
+                    android:layout_height="185dp"
+                    layout_toStartOf="@+id/lytRank1">
+
+                    <com.app.eveninglive.utils.UserProfileImageView
+                        android:id="@+id/ivRank2"
+                        android:layout_width="45dp"
+                        android:layout_height="45dp"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="70dp"
+                        android:padding="2dp" />
+
+                    <com.opensource.svgaplayer.SVGAImageView
+                        android:id="@+id/svgaRank2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        app:autoPlay="true"
+                        app:loopCount="0" />
+
+                    <TextView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@drawable/bg_round_pink"
+                        android:backgroundTint="#4CAF50"
+                        android:gravity="center"
+                        android:text="2"
+                        android:textColor="@color/white"
+                        android:textSize="10sp"
+                        android:fontFamily="@font/abold"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/tvName2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/abold"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:maxWidth="80dp"
+                    android:text="User 2"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:translationY="-55dp"/>
+
+                <TextView
+                    android:id="@+id/tvScore2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/amidum"
+                    android:text="0"
+                    android:textColor="#8A8A8E"
+                    android:textSize="14sp"
+                    android:translationY="-55dp"/>
+            </LinearLayout>
+
+            <!-- Rank 1 -->
+            <LinearLayout
+                android:id="@+id/lytRank1"
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:layout_centerHorizontal="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="invisible"
+                android:paddingTop="-10dp">
+
+                <RelativeLayout
+                    android:layout_width="300dp"
+                    android:layout_height="150dp">
+
+                    <com.app.eveninglive.utils.UserProfileImageView
+                        android:id="@+id/ivRank1"
+                        android:layout_width="55dp"
+                        android:layout_height="55dp"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="50dp"
+                        android:padding="2dp" />
+
+                    <com.opensource.svgaplayer.SVGAImageView
+                        android:id="@+id/svgaRank1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        app:autoPlay="true"
+                        app:loopCount="0" />
+
+                    <TextView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@drawable/bg_round_pink"
+                        android:backgroundTint="#FFD700"
+                        android:gravity="center"
+                        android:text="1"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/abold"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/tvName1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/abold"
+                    android:text="User 1"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:maxWidth="90dp"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:translationY="-30dp"/>
+
+                <TextView
+                    android:id="@+id/tvScore1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/amidum"
+                    android:text="0"
+                    android:textColor="#FBBC04"
+                    android:textSize="15sp"
+                    android:translationY="-30dp"/>
+            </LinearLayout>
+
+            <!-- Rank 3 -->
+            <LinearLayout
+                android:id="@+id/lytRank3"
+                android:layout_width="200dp"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:layout_marginStart="-10dp"
+                android:visibility="invisible"
+                android:paddingTop="80dp"
+                android:layout_alignParentEnd="true"
+                android:translationX="12dp"
+                android:elevation="6dp">
+
+                <RelativeLayout
+                    android:layout_width="155dp"
+                    android:layout_height="185dp">
+
+                    <com.app.eveninglive.utils.UserProfileImageView
+                        android:id="@+id/ivRank3"
+                        android:layout_width="45dp"
+                        android:layout_height="45dp"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="70dp"
+                        android:padding="2dp" />
+
+                    <com.opensource.svgaplayer.SVGAImageView
+                        android:id="@+id/svgaRank3"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        app:autoPlay="true"
+                        app:loopCount="0" />
+
+                    <TextView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginBottom="5dp"
+                        android:background="@drawable/bg_round_pink"
+                        android:backgroundTint="#FF7043"
+                        android:gravity="center"
+                        android:text="3"
+                        android:textColor="@color/white"
+                        android:textSize="10sp"
+                        android:fontFamily="@font/abold"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/tvName3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/abold"
+                    android:text="User 3"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:maxWidth="80dp"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:translationY="-55dp"/>
+
+                <TextView
+                    android:id="@+id/tvScore3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/amidum"
+                    android:text="0"
+                    android:textColor="#8A8A8E"
+                    android:textSize="14sp"
+                    android:translationY="-55dp" />
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/tvTotalCoins"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginHorizontal="20dp"
+            android:fontFamily="@font/amidum"
+            android:text="Total: 0"
+            android:textColor="#8A8A8E"
+            android:textSize="14sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRanking"
+            android:layout_width="match_parent"
+            android:layout_height="350dp"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
+            android:paddingBottom="20dp" />
+
+    </LinearLayout>
+</layout>

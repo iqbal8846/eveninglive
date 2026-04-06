@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View" />
+        <variable
+            name="viewModel"
+            type="com.app.eveninglive.viewModel.ProfileViewModel" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F5F5F5">
+
+        <RelativeLayout
+            android:id="@+id/layToolbar"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_height="60dp"
+            android:paddingHorizontal="20dp">
+
+            <ImageView
+                android:id="@+id/btnSetting"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:src="@drawable/ic_setting"
+                 />
+
+            <ImageView
+                android:id="@+id/btnEditProfile"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_toStartOf="@+id/btnSetting"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="15dp"
+                android:src="@drawable/ic_edit_profile"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                 />
+
+        </RelativeLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/layToolbar"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:paddingBottom="80dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp">
+
+                <!-- Profile Header -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+
+                    <RelativeLayout
+                        android:id="@+id/layImg"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp">
+
+                        <com.app.eveninglive.utils.UserProfileImageView
+                            android:id="@+id/imgUser"
+                            android:layout_width="85dp"
+                            android:layout_height="85dp"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/dummy_user" />
+
+                        <RelativeLayout
+                            android:id="@+id/avatarLyt"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:visibility="gone">
+
+                            <com.opensource.svgaplayer.SVGAImageView
+                                android:id="@+id/avatarFrame"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                app:autoPlay="true" />
+
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_toEndOf="@+id/layImg"
+                        android:layout_marginTop="5dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/abold"
+                            android:text="FC347834288"
+                            android:textColor="@color/black"
+                            android:textSize="20sp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="0dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvUserId"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/amidum"
+                                android:text="ID:47897655"
+                                android:textColor="#757575"
+                                android:textSize="13sp" />
+
+                            <ImageView
+                                android:id="@+id/copy"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginStart="5dp"
+                                android:src="@drawable/ic_copy"
+                                app:tint="#B3ADFF" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="1dp"
+                            android:gravity="center_vertical">
+
+                            <com.opensource.svgaplayer.SVGAImageView
+                                android:id="@+id/ivUserLvl"
+                                android:layout_width="60dp"
+                                android:layout_height="25dp"
+                                android:scaleType="fitXY" />
+
+                            <TextView
+                                android:id="@+id/tvCountry"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:fontFamily="@font/amidum"
+                                android:text="   "
+                                android:textColor="#757575"
+                                android:textSize="12sp" />
+
+                            <com.opensource.svgaplayer.SVGAImageView
+                                android:id="@+id/ivOwnerTag"
+                                android:layout_width="60dp"
+                                android:layout_height="25dp"
+                                android:layout_marginStart="5dp"
+                                android:visibility="gone"
+                                app:autoPlay="true"
+                                app:loopCount="0" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/layUserTags"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:id="@+id/tagsContainer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <!-- Stats Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="25dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="5dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/amidum"
+                        android:text="Follow "
+                        android:textColor="@color/black"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/tvFriends"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/abold"
+                        android:text="0"
+                        android:textColor="@color/black"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="25dp"
+                        android:fontFamily="@font/amidum"
+                        android:text="Fans "
+                        android:textColor="@color/black"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/tvFollowrs"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/abold"
+                        android:text="0"
+                        android:textColor="@color/black"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="25dp"
+                        android:fontFamily="@font/amidum"
+                        android:text="Charm "
+                        android:textColor="@color/black"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/tvCharm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/abold"
+                        android:text="4"
+                        android:textColor="@color/black"
+                        android:textSize="18sp" />
+
+                </LinearLayout>
+
+                <!-- Quick Actions Grid -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingVertical="15dp"
+                        android:weightSum="4">
+
+                        <LinearLayout
+                            android:id="@+id/layInformation"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/reels"
+                                android:background="@drawable/bg_10dp"
+                                android:backgroundTint="#DEEAFF"
+                                android:padding="10dp"
+                                 />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="@font/amidum"
+                                android:text="Reels"
+                                android:textColor="@color/black"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/layBeans"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <RelativeLayout
+                                android:layout_width="45dp"
+                                android:layout_height="45dp">
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:src="@drawable/coin"
+                                    android:background="@drawable/bg_10dp"
+                                    android:backgroundTint="#FFF0D1"
+                                    android:padding="8dp" />
+                                
+                                <TextView
+                                    android:id="@+id/tvCoin"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:layout_alignParentBottom="true"
+                                    android:background="@drawable/bg_round_pink"
+                                    android:paddingHorizontal="4dp"
+                                    android:text="0"
+                                    android:textColor="@color/white"
+                                    android:textSize="8sp"
+                                    android:visibility="visible" />
+                            </RelativeLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="@font/amidum"
+                                android:text="Beans Center"
+                                android:textColor="@color/black"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/layWallet"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/wallet"
+                                android:background="@drawable/bg_10dp"
+                                android:backgroundTint="#FFDEDE"
+                                android:padding="10dp"
+                                app:tint="#FF5C5C" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="@font/amidum"
+                                android:text="My Wallet"
+                                android:textColor="@color/black"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/layMall"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/task"
+                                android:background="@drawable/bg_10dp"
+                                android:backgroundTint="#D6F8FF"
+                                android:padding="10dp"
+                                 />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="@font/amidum"
+                                android:text="Mall"
+                                android:textColor="@color/black"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Menu Card 1 -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:alpha="0.05"
+                            android:src="@drawable/logo_watermark" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="15dp">
+
+                            <!-- Invitation -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layInvitation" />
+
+                            <!-- Gift Contribution -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layEarning" />
+
+                            <!-- VIP Center -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layVIP" />
+
+                            <!-- My Level -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layLevel" />
+
+                            <!-- My Badge -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layBadge" />
+
+                            <!-- My Events -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layMyEvents" />
+
+                            <!-- Watch History -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layHistory" />
+
+                            <!-- Host Verification -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layMarket" />
+
+                            <!-- Agency -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layAgency"
+                                android:visibility="gone" />
+
+                            <!-- Coin Seller / TopUp -->
+                            <include
+                                layout="@layout/item_profile_menu_row"
+                                android:id="@+id/layCoinSeller"
+                                android:visibility="gone" />
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Menu Card 2 -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="15dp">
+
+                        <!-- Events Center -->
+                        <include
+                            layout="@layout/item_profile_menu_row"
+                            android:id="@+id/layTask" />
+
+                        <!-- Feedback -->
+                        <include
+                            layout="@layout/item_profile_menu_row"
+                            android:id="@+id/layFeedback" />
+
+                        <!-- About Us -->
+                        <include
+                            layout="@layout/item_profile_menu_row"
+                            android:id="@+id/layAbout" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Hidden Legacy IDs to avoid build errors -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone">
+            <TextView android:id="@+id/tvAge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/imgGender" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/tvBlock" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/tvSvipName" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/tvLevel" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/tvFollowing" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/imgUser2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/tvAgency" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <LinearLayout android:id="@+id/layHostRequestIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/tvHostRequest" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RelativeLayout android:id="@+id/lytFollowing" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RelativeLayout android:id="@+id/lytFollowrs" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RelativeLayout android:id="@+id/lyfriends" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+            <TextView android:id="@+id/btnCpRanking" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RelativeLayout android:id="@+id/layBag" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RelativeLayout android:id="@+id/layStore" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RelativeLayout android:id="@+id/layCpRanking" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RelativeLayout android:id="@+id/layReelsIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RelativeLayout android:id="@+id/layFamily" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/ivBack" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Bottom Navigation Placeholder -->
+
+    </RelativeLayout>
+
+</layout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/backBlurImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.app.eveninglive.demoreels.InstaLikePlayerView
+            android:id="@+id/feedPlayerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/extra_light_grey" />
+
+
+    </RelativeLayout>
+</layout>

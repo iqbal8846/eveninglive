@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="false"
+    android:focusable="false">
+
+
+    <!-- Global Gift Banner at Top -->
+    <FrameLayout
+        android:id="@+id/lytGlobalGiftOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="85dp"
+        android:visibility="gone">
+
+        <!-- Background SVGA -->
+        <com.opensource.svgaplayer.SVGAImageView
+            android:id="@+id/svga_gift_one_to_one_background"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:scaleType="centerCrop"
+            app:autoPlay="true"
+            app:loopCount="0" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+
+            <!-- Central Content Vertical Area -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <!-- Names and 'Sent item to' -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgGlobalGiftSenderOverlay"
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:padding="1dp"
+                        android:src="@drawable/a_profile"
+                        app:shapeAppearanceOverlay="@style/circleImageView"
+                        app:strokeColor="@color/white"
+                        app:strokeWidth="1dp" />
+
+                    <TextView
+                        android:id="@+id/tvGlobalGiftSenderOverlay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/abold"
+                        android:maxLines="1"
+                        android:maxWidth="80dp"
+                        android:text="Sender"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="@font/aregular"
+                        android:text="Sent Gift To"
+                        android:textColor="#FFEB3B"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvGlobalGiftReceiverOverlay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/abold"
+                        android:maxLines="1"
+                        android:maxWidth="80dp"
+                        android:text="Receiver"
+                        android:textColor="#00E5FF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                    <!-- Receiver Profile Image -->
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgGlobalGiftReceiverOverlay"
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:padding="1dp"
+                        android:src="@drawable/a_profile"
+                        app:shapeAppearanceOverlay="@style/circleImageView"
+                        app:strokeColor="@color/white"
+                        app:strokeWidth="1dp" />
+                    <TextView
+                        android:id="@+id/tvGlobalGiftCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/abold"
+                        android:text="x1"
+                        android:textColor="@color/yellow"
+                        android:textSize="20sp"
+                        android:shadowColor="#80000000"
+                        android:shadowDx="1.5"
+                        android:shadowDy="1.5"
+                        android:shadowRadius="2"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- Gift Count (x1) displayed below the names row -->
+
+            </LinearLayout>
+
+
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- CP Gift Banner at Top -->
+    <FrameLayout
+        android:id="@+id/lytCpGiftOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="85dp"
+        android:visibility="gone">
+
+        <!-- Background SVGA -->
+        <com.opensource.svgaplayer.SVGAImageView
+            android:id="@+id/svga_cp_gift_background"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:scaleType="centerCrop"
+            app:autoPlay="true"
+            app:loopCount="0" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+
+            <!-- Central Content Vertical Area -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <!-- Names and 'Sent item to' -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgCpGiftSenderOverlay"
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:padding="1dp"
+                        android:src="@drawable/a_profile"
+                        app:shapeAppearanceOverlay="@style/circleImageView"
+                        app:strokeColor="@color/white"
+                        app:strokeWidth="1dp" />
+
+                    <TextView
+                        android:id="@+id/tvCpGiftSenderOverlay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/abold"
+                        android:maxLines="1"
+                        android:maxWidth="80dp"
+                        android:text="Sender"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                         android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/aregular"
+                        android:text="Sent CP Gift To"
+                        android:textColor="#FFEB3B"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvCpGiftReceiverOverlay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/abold"
+                        android:maxLines="1"
+                        android:maxWidth="80dp"
+                        android:text="Receiver"
+                        android:textColor="#00E5FF"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                    <!-- Receiver Profile Image -->
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgCpGiftReceiverOverlay"
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:padding="1dp"
+                        android:src="@drawable/a_profile"
+                        app:shapeAppearanceOverlay="@style/circleImageView"
+                        app:strokeColor="@color/white"
+                        app:strokeWidth="1dp" />
+                    <TextView
+                        android:id="@+id/tvCpGiftCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/abold"
+                        android:text="x1"
+                        android:textColor="@color/yellow"
+                        android:textSize="20sp"
+                        android:shadowColor="#80000000"
+                        android:shadowDx="1.5"
+                        android:shadowDy="1.5"
+                        android:shadowRadius="2"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- Gift Count (x1) displayed below the names row -->
+
+            </LinearLayout>
+
+
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <com.opensource.svgaplayer.SVGAImageView
+        android:id="@+id/svgaSecondaryLuckyOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:autoPlay="true"
+        app:loopCount="1" />
+
+    <!-- Full Screen SVGA Animation (Optional - for special gifts) -->
+    <com.opensource.svgaplayer.SVGAImageView
+        android:id="@+id/svgaGlobalGiftOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:autoPlay="true"
+        app:loopCount="1" />
+
+    <!-- Global Announcement Banner -->
+    <RelativeLayout
+        android:id="@+id/lytGlobalAnnouncement"
+        android:layout_width="320dp"
+        android:layout_height="145dp"
+        android:layout_marginTop="80dp"
+        android:layout_centerHorizontal="true"
+        android:visibility="gone">
+
+        <!-- Background SVGA -->
+        <com.opensource.svgaplayer.SVGAImageView
+            android:id="@+id/svgaAnnouncementBackground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            app:autoPlay="false"
+            app:loopCount="1" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="15dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/trophy"
+                android:layout_marginEnd="8dp"
+                app:tint="@color/yellow" />
+
+            <TextView
+                android:id="@+id/tvAnnouncementText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/abold"
+                android:text="User win 10000k"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:shadowColor="#CC000000"
+                android:shadowDx="2.0"
+                android:shadowDy="2.0"
+                android:shadowRadius="3" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+
+    <!-- Lucky Gift Overlay for AR series - MOVED TO VERY BOTTOM for maximum z-order -->
+    <RelativeLayout
+        android:id="@+id/lytLuckyGiftOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="10dp"
+        android:layout_marginTop="20dp"
+        android:translationZ="10dp"
+        android:visibility="gone">
+
+        <!-- User Name at Position 1 (Left) -->
+        <TextView
+            android:id="@+id/tvLuckyGiftUserName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="100dp"
+            android:fontFamily="@font/abold"
+            android:text="User Name"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:shadowColor="#80000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="3"
+            android:background="@color/transparent"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp" />
+
+        <!-- User Avatar at Position 2 (Right) -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgLuckyGiftUser"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="40dp"
+            android:src="@drawable/a_profile"
+            app:shapeAppearanceOverlay="@style/circleImageView"
+            app:strokeWidth="2dp" />
+
+    </RelativeLayout>
+
+    <!-- Lucky Gift Boom Notifications Container (Hayuki style, up to 10 rows, 1 sec each) -->
+    <LinearLayout
+        android:id="@+id/lytLuckyBoomContainer"
+        android:layout_width="200dp"
+        android:layout_height="40dp"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="90dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="8dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone" />
+
+</RelativeLayout>

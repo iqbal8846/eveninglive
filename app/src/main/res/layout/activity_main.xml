@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <RelativeLayout
+        android:fitsSystemWindows="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/new_bg"
+        tools:context=".activity.MainActivity">
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewpagerMain"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="50dp" />
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            tools:context=".MainActivity">
+
+            <com.google.android.material.bottomappbar.BottomAppBar
+                android:id="@+id/bottomAppBar"
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_gravity="bottom"
+                android:backgroundTint="#1A1D2E"
+                app:fabCradleMargin="12dp"
+                app:fabCradleRoundedCornerRadius="16dp"
+                app:fabCradleVerticalOffset="8dp"
+                app:elevation="8dp">
+
+                <com.google.android.material.bottomnavigation.BottomNavigationView
+                    android:id="@+id/bottomNavigationView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:paddingTop="4dp"
+                    app:itemIconSize="28dp"
+                    app:itemIconTint="@color/white"
+                    app:itemTextColor="@color/white"
+                    app:itemPaddingTop="2dp"
+                    app:itemPaddingBottom="2dp"
+                    app:labelVisibilityMode="labeled"
+                    app:menu="@menu/bottom_nav_menu" />
+
+            </com.google.android.material.bottomappbar.BottomAppBar>
+
+            <ImageView
+                android:layout_width="160dp"
+                android:layout_height="60dp"
+                android:layout_gravity="bottom|start"
+                android:layout_marginBottom="15dp"
+                android:scaleType="fitStart"
+                android:src="@drawable/ice_left" />
+
+            <ImageView
+                android:layout_width="160dp"
+                android:layout_height="60dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginBottom="15dp"
+                android:scaleType="fitEnd"
+                android:src="@drawable/ice_right" />
+
+            <ImageView
+                android:id="@+id/ivLive"
+                android:layout_width="65dp"
+                android:layout_height="65dp"
+                android:layout_gravity="bottom|center"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_gradient_round"
+                android:backgroundTint="#1A1D2E"
+                android:elevation="6dp"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/home_icon_4" />
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <include layout="@layout/layout_no_internet" />
+
+        <LinearLayout
+            android:id="@+id/uploadingImageLyt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:background="@drawable/bg_10dp"
+            android:backgroundTint="#1E1D28"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:paddingVertical="@dimen/_14sdp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/amidum"
+                    android:text="Uploading...."
+                    android:textColor="@color/pink"
+                    android:textSize="@dimen/_12sdp" />
+
+                <TextView
+                    android:id="@+id/progressPercentage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/abold"
+                    android:textColor="@color/pink"
+                    android:textSize="@dimen/_12sdp" />
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/uploadingProgress"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:max="100"
+                android:progress="50"
+                app:indicatorColor="@color/pink"
+                app:trackColor="@color/extra_light_grey"
+                app:trackCornerRadius="4dp"
+                app:trackThickness="4dp" />
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/pkLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/login_bg"
+            android:visibility="gone">
+
+            <include layout="@layout/dummy_pk_video_layout" />
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+</layout>

@@ -1,0 +1,170 @@
+package com.app.eveninglive.posts;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.databinding.DataBindingUtil;
+import androidx.lifecycle.ViewModelProviders;
+
+import com.app.eveninglive.R;
+import com.app.eveninglive.activity.BaseFragment;
+import com.app.eveninglive.comments.CommentLikeListActivity;
+import com.app.eveninglive.databinding.FragmentFeedListBinding;
+import com.app.eveninglive.databinding.ItemFeed1Binding;
+import com.app.eveninglive.modelclass.PostRoot;
+import com.app.eveninglive.retrofit.CommenApiCalling;
+import com.app.eveninglive.retrofit.Const;
+import com.app.eveninglive.user.guestUser.GuestActivity;
+import com.app.eveninglive.viewModel.FeedListViewModel;
+import com.app.eveninglive.viewModel.ViewModelFactory;
+import com.google.gson.Gson;
+
+import java.util.Calendar;
+
+import io.branch.indexing.BranchUniversalObject;
+import io.branch.referral.util.ContentMetadata;
+import io.branch.referral.util.LinkProperties;
+
+public class FeedListFragment extends BaseFragment implements FeedAdapter.OnPostClickListner {
+
+    private static final String TAG = "feedlistfragment";
+    FragmentFeedListBinding binding;
+    CommenApiCalling commenApiCalling;
+    private FeedListViewModel viewModel;
+    private String type="Popular";
+    private boolean isBottomSheetOpen = false;
+
+
+    public FeedListFragment() {
+        // Required empty public constructor
+    }
+
+    public FeedListFragment(String type) {
+        this.type = type;
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_feed_list, container, false);
+        commenApiCalling = new CommenApiCalling(getActivity());
+        viewModel = ViewModelProviders.of(this, new ViewModelFactory(new FeedListViewModel()).createFor()).get(FeedListViewModel.class);
+        viewModel.init(getActivity(), type);
+        binding.setViewModel(viewModel);
+        viewModel.feedAdapter.setOnPostClickListner(this);
+        viewModel.getPostData(false, sessionManager.getUser().getId());
+        initListener();
+        return binding.getRoot();
+    }
+
+    private void initListener() {
+        binding.swipeRefresh.setOnRefreshListener(refreshLayout -> viewModel.getPostData(false, sessionManager.getUser().getId()));
+        binding.swipeRefresh.setOnLoadMoreListener(refreshLayout -> {
+            viewModel.getPostData(true, sessionManager.getUser().getId());
+        });
+        viewModel.isLoadCompleted.observe(getActivity(), aBoolean -> {
+            binding.swipeRefresh.finishRefresh();
+            binding.swipeRefresh.finishLoadMore();
+            viewModel.isFirstTimeLoading.set(false);
+            viewModel.isLoadMoreLoading.set(false);
+        });
+
+    }
+
+
+    @Override
+    public void onLikeClick(PostRoot.PostItem postDummy, int position, ItemFeed1Binding binding) {
+        boolean isLiked1 = postDummy.isIsLike();
+//        binding.likeButton.setLiked(isLiked1);
+        int like1;
+        if (!isLiked1) {
+            like1 = postDummy.getLike() + 1;
+        } else {
+            like1 = postDummy.getLike() - 1;
+        }
+        postDummy.setLike(like1);
+        postDummy.setLike(!isLiked1);
+        binding.tvLikes.setText(String.valueOf(like1));
+        viewModel.feedAdapter.notifyItemChanged(position, postDummy);
+
+        commenApiCalling.toggleLikePost(postDummy.getId(), isLiked -> {
+            viewModel.feedAdapter.notifyItemChanged(position, postDummy);
+        });
+    }
+
+    @Override
+    public void onCommentListClick(PostRoot.PostItem postDummy) {
+        startActivity(new Intent(getActivity(), CommentLikeListActivity.class)
+                .putExtra(Const.TYPE, CommentLikeListActivity.COMMENTS)
+                .putExtra(Const.POSTDATA, new Gson().toJson(postDummy)));
+        doTransition(Const.BOTTOM_TO_UP);
+
+    }
+
+    @Override
+    public void onLikeListClick(PostRoot.PostItem postDummy) {
+        startActivity(new Intent(getActivity(), CommentLikeListActivity.class)
+                .putExtra(Const.TYPE, CommentLikeListActivity.LIKES)
+                .putExtra(Const.POSTDATA, new Gson().toJson(postDummy)));
+        doTransition(Const.BOTTOM_TO_UP);
+
+    }
+
+    @Override
+    public void onShareClick(PostRoot.PostItem postDummy) {
+
+        if (isBottomSheetOpen) {
+            return; // Prevent multiple dialogs
+        }
+
+        isBottomSheetOpen = true;
+
+
+        BranchUniversalObject buo = new BranchUniversalObject()
+                .setCanonicalIdentifier("content/12345")
+                .setTitle(postDummy.getCaption())
+                .setContentDescription("By : " + postDummy.getName())
+                .setContentImageUrl("https://admin.cutelive.site/" + postDummy.getPost())
+                .setContentMetadata(new ContentMetadata().addCustomMetadata("type", "POST").addCustomMetadata(Const.DATA, new Gson().toJson(postDummy)));
+
+        LinkProperties lp = new LinkProperties()
+                .setChannel("facebook")
+                .setFeature("sharing")
+                .setCampaign("content 123 launch")
+                .setStage("new user")
+
+                .addControlParameter("", "")
+                .addControlParameter("", Long.toString(Calendar.getInstance().getTimeInMillis()));
+
+        buo.generateShortUrl(getActivity(), lp, (url, error) -> {
+            if (error == null && url != null) {
+                Log.d(TAG, "initListener: branch url " + url);
+                try {
+                    Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                    shareIntent.setType("text/plain");
+                    String shareMessage = url;
+                    shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
+                    startActivity(Intent.createChooser(shareIntent, "choose one"));
+                } catch (Exception e) {
+                    Log.e(TAG, "initListener: " + e.getMessage(), e);
+                } finally {
+                    isBottomSheetOpen = false; // Reset the flag after closing
+                }
+            } else {
+                Log.e(TAG, "initListener: Failed to generate URL");
+                isBottomSheetOpen = false; // Reset the flag
+            }
+        });
+
+    }
+
+    @Override
+    public void onMentionClick(String userName) {
+        startActivity(new Intent(getActivity(), GuestActivity.class).putExtra(Const.USERNAME, userName));
+    }
+
+
+}
